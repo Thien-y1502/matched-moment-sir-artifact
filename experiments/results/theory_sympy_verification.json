@@ -1,0 +1,10 @@
+{
+  "1d_local_taylor_O4": "h**2*m2*xi**4/24 - m2*xi**2/2",
+  "1d_G_minus_L_O4": "-m2**2*xi**4/8",
+  "1d_Loc_minus_G_O4": "m2*xi**4*(h**2 - 3*m2)/24",
+  "2d_angular_avg_quartic_over_24": "(xi1**2 + xi2**2)**2/64",
+  "2d_gauss_M4_over_M2sq": "2",
+  "2d_laplace_M4_over_M2sq": "10/3",
+  "integer_ode_max_abs_error": 5.334386119937307e-06,
+  "integer_ode_pass": true
+}

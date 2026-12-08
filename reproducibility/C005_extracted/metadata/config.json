@@ -1,0 +1,29 @@
+{
+  "experiment_id": "C005_spectral_memory_kernel_interaction_2026-10-28",
+  "mode": "moderate",
+  "grids": [
+    64,
+    96,
+    128
+  ],
+  "dt": 0.03,
+  "horizon": 12.0,
+  "kernels": [
+    "gaussian",
+    "laplace"
+  ],
+  "mode_tested": 6,
+  "sigma": 0.08,
+  "beta0": 0.8,
+  "beta_heterogeneity": 2.0,
+  "susceptible_nonlocal_rate": 2.0,
+  "recovered_nonlocal_rate": 2.0,
+  "primary_estimand": "(variable-constant)_gaussian - (variable-constant)_laplace",
+  "thresholds": {
+    "relative_burden": 0.002,
+    "mode6": 5e-06,
+    "grid_change": 0.3,
+    "moment_defect": 1e-10
+  },
+  "config_sha256": "fc7fbb18b54b3a13b1c4a27edb21fc631cc5194f4168cb1836fc23d142e2146a"
+}

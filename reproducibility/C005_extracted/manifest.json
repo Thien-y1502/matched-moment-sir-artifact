@@ -1,0 +1,17 @@
+{
+  "experiment_id": "C005_spectral_memory_kernel_interaction_2026-10-28",
+  "config_hash": "2482a631704db3601a7bc65d244342859ae34185a4b91732ec01791d3339be6e",
+  "contract_hash": "c808ee742bf9b2148ac7377cb6e12f470aeb3c040cedbef391c828b517f31ea8",
+  "scientific_hash": "3ddaced7c2f864e262bfaea24c130c5f5193773a757edbd5b0c6b89c714ef417",
+  "dataset_hash": "da549f414f901e3bea065d7c5f71b17b6eb33cc02f94457b87bb9d64799ef69d",
+  "split_hash": "2b0300603cb7cc68db1b1c150cc0874641091978bd3c2fc3dde3ce57348bf343",
+  "completed_runs": [
+    {
+      "session": "listq1-c005-confirm-20261028",
+      "source_sha256": "90ED40F7F93D7603EAE4A8A2A01F61ED4494A1EEA0B3AE984E0C7B52437D7ACB",
+      "status": "PASS",
+      "result_status": "PASS"
+    }
+  ],
+  "failed_runs": []
+}

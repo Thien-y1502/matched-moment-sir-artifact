@@ -1,0 +1,48 @@
+{
+  "status": "PASS",
+  "mechanism_threshold_pass": true,
+  "grid_stability_pass": true,
+  "moment_matching_pass": true,
+  "interaction_by_grid": [
+    {
+      "nx": 64,
+      "burden_interaction": 0.005832781182043778,
+      "relative_burden_interaction": 0.0025666612828350644,
+      "mode6_interaction": 2.167230818928001e-05,
+      "spectral_gap_mode6": 0.17274073217706198
+    },
+    {
+      "nx": 96,
+      "burden_interaction": 0.005805794221051208,
+      "relative_burden_interaction": 0.002556830656893414,
+      "mode6_interaction": 2.0951292820308755e-05,
+      "spectral_gap_mode6": 0.17040099194422165
+    },
+    {
+      "nx": 128,
+      "burden_interaction": 0.005796921701380242,
+      "relative_burden_interaction": 0.0025536331388490425,
+      "mode6_interaction": 2.070509275444582e-05,
+      "spectral_gap_mode6": 0.1695960111252408
+    }
+  ],
+  "finest_grid": {
+    "nx": 128,
+    "burden_interaction": 0.005796921701380242,
+    "relative_burden_interaction": 0.0025536331388490425,
+    "mode6_interaction": 2.070509275444582e-05,
+    "spectral_gap_mode6": 0.1695960111252408
+  },
+  "relative_grid_change": 0.001530557100478602,
+  "interaction_sign_stable": true,
+  "max_second_moment_defect": 8.673617379884035e-19,
+  "falsifier": "Nonzero stable factorial interaction with matched second moment and nonzero mode-6 spectral gap.",
+  "experiment_id": "C005_spectral_memory_kernel_interaction_2026-10-28",
+  "config_sha256": "fc7fbb18b54b3a13b1c4a27edb21fc631cc5194f4168cb1836fc23d142e2146a",
+  "elapsed_seconds": 14.774709939956665,
+  "independent_integer_ode_check": {
+    "max_abs_error": 3.8864301195665196e-07,
+    "threshold": 0.0005,
+    "pass": true
+  }
+}

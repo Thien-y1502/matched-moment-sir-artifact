@@ -1,0 +1,43 @@
+{
+  "status": "PASS",
+  "mechanism_threshold_pass": true,
+  "grid_stability_pass": true,
+  "interaction_by_grid": [
+    {
+      "nx": 64,
+      "burden_interaction": -0.0014878454280870534,
+      "relative_burden_interaction": -0.007701897979256944,
+      "dwell_interaction": 0.0024937655860348684
+    },
+    {
+      "nx": 96,
+      "burden_interaction": -0.0014855815014989948,
+      "relative_burden_interaction": -0.007692916613516664,
+      "dwell_interaction": 0.0024937655860348684
+    },
+    {
+      "nx": 128,
+      "burden_interaction": -0.0014808426878987757,
+      "relative_burden_interaction": -0.007668405138903113,
+      "dwell_interaction": 0.0024937655860348684
+    }
+  ],
+  "finest_grid": {
+    "nx": 128,
+    "burden_interaction": -0.0014808426878987757,
+    "relative_burden_interaction": -0.007668405138903113,
+    "dwell_interaction": 0.0024937655860348684
+  },
+  "relative_grid_change": 0.00320007900835381,
+  "interaction_sign_stable": true,
+  "experiment_id": "C003_memory_mobility_interaction_2026-10-28",
+  "config_sha256": "1f6ba4e84140ea0596864bd16952418daf94d4844831527173c44048d29e0518",
+  "all_states_positive": true,
+  "max_operator_mass_defect": 5.238864897449957e-16,
+  "independent_integer_ode_check": {
+    "max_abs_error": 3.8864301195665196e-07,
+    "threshold": 0.0005,
+    "pass": true
+  },
+  "elapsed_seconds": 19.472869634628296
+}

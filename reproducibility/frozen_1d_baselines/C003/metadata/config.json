@@ -1,0 +1,47 @@
+{
+  "experiment_id": "C003_memory_mobility_interaction_2026-10-28",
+  "mode": "moderate",
+  "grids": [
+    64,
+    96,
+    128
+  ],
+  "dt": 0.03,
+  "horizon": 12.0,
+  "order_factors": [
+    "constant",
+    "variable"
+  ],
+  "mobility_factors": [
+    "mixed",
+    "matched_local"
+  ],
+  "parameters": {
+    "beta0": 0.42,
+    "beta_heterogeneity": 1.4,
+    "risk_center": 0.67,
+    "risk_width": 0.06,
+    "birth_rate": 0.03,
+    "birth_heterogeneity": 1.5,
+    "birth_width": 0.075,
+    "natural_death": 0.03,
+    "recovery": 0.14,
+    "disease_death": 0.01,
+    "susceptible_nonlocal_rate": 0.9,
+    "recovered_nonlocal_rate": 0.9,
+    "infected_diffusion": 0.004,
+    "kernel_sigma": 0.15,
+    "alpha_mean": 0.78,
+    "alpha_amplitude": 0.16,
+    "initial_infection_amplitude": 0.03,
+    "initial_infection_center": 0.2,
+    "initial_infection_width": 0.085
+  },
+  "primary_interaction": "(variable-constant)_mixed - (variable-constant)_matched_local",
+  "falsifier": {
+    "mechanism": "absolute relative burden interaction >= 0.005 OR absolute dwell interaction >= 0.05",
+    "numerics": "same interaction sign on two finest grids and relative grid change <= 0.30",
+    "positivity": "all states >= -1e-10"
+  },
+  "config_sha256": "1f6ba4e84140ea0596864bd16952418daf94d4844831527173c44048d29e0518"
+}

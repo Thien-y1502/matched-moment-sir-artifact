@@ -1,0 +1,16 @@
+{
+  "experiment_id": "C003_memory_mobility_interaction_2026-10-28",
+  "config_hash": "41e6d54435d7643e2800e4d4020859de58c98b58c355b39da40bd9b5e0c0a6b5",
+  "contract_hash": "83a9a763b432f78a32aeece1d885a0ed8bc1566a90a5d6161344b25dff24b6bf",
+  "scientific_hash": "1e61c612a2ee2b150c04465c2e0b73b1ac8d82113f3e3594adff98b3d3008082",
+  "dataset_hash": "e44579c9bd68427a9389f505f0f60e062e8d57e63da59813488c468ab042307a",
+  "split_hash": "7a900516f130e73e9b6bfee3481721a218c1691d959d34150252af9ec8dfdd0a",
+  "completed_runs": [
+    {
+      "session": "listq1-c003-confirm-20261028-r2",
+      "source_sha256": "6267ab2a9ae3a55b71217e031eeffd3543d8a0d2bc2a7269012378b38fe41b604",
+      "status": "PASS"
+    }
+  ],
+  "failed_runs": []
+}

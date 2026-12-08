@@ -1,0 +1,132 @@
+[
+  {
+    "path": "figure_data/figure_1_mean_infection.csv",
+    "bytes": 78573,
+    "sha256": "c56422d06bd60d0c26d0b93502e671a5ca9acf44f60a152994ae72bc22650914"
+  },
+  {
+    "path": "figure_data/figure_2_hotspot_distance.csv",
+    "bytes": 77397,
+    "sha256": "24de1cfc835ec253e47daceefc16f81da24f76526293235b2be0f5da287af2eb"
+  },
+  {
+    "path": "figure_data/figure_3_interaction_convergence.csv",
+    "bytes": 283,
+    "sha256": "00250f73e96fc7641491fb6aaea4a1807ad2b4d892354707631fbc47a1e1d5f7"
+  },
+  {
+    "path": "figures/figure_1_mean_infection.pdf",
+    "bytes": 15924,
+    "sha256": "98f86f6c17aaf6d0f8bca1a790eb946419925d6d1288db7789fb5f295709b3b8"
+  },
+  {
+    "path": "figures/figure_1_mean_infection.png",
+    "bytes": 184624,
+    "sha256": "b427525521468371d44db5760b502c6732f1402f51b267bcf4ff5a1cdbbf18ae"
+  },
+  {
+    "path": "figures/figure_1_mean_infection.svg",
+    "bytes": 47019,
+    "sha256": "7ea25a20753b642f26246172cc8c388689f63cf532a45f61aa84188d04e54c5d"
+  },
+  {
+    "path": "figures/figure_2_hotspot_distance.pdf",
+    "bytes": 14044,
+    "sha256": "d8bfbec196b2693142aadb9380adad1ec44589d417a22a1204b952efb7c53429"
+  },
+  {
+    "path": "figures/figure_2_hotspot_distance.png",
+    "bytes": 103580,
+    "sha256": "dbcb65267d1cbeb8e65db30b8bff8d7ee236124db6b5d3f4c49afebecadeb88f"
+  },
+  {
+    "path": "figures/figure_2_hotspot_distance.svg",
+    "bytes": 37504,
+    "sha256": "4cfc11a8419572a9e312c766a796ca83e9aa876c9ee4d4b20525de22721cf86d"
+  },
+  {
+    "path": "figures/figure_3_interaction_convergence.pdf",
+    "bytes": 15159,
+    "sha256": "62e468dd7835ea12b034c464e327839387a1a229f13d5e2cdf3261c76e7933ea"
+  },
+  {
+    "path": "figures/figure_3_interaction_convergence.png",
+    "bytes": 89430,
+    "sha256": "d76a289b5882f6c68d1b32791f2392cfcee1c6c345b5e29d390ab4edf385a1e9"
+  },
+  {
+    "path": "figures/figure_3_interaction_convergence.svg",
+    "bytes": 36410,
+    "sha256": "b2ef352d609c9e767af32e49368ae20a083a801606e577a91310ac593e7050b3"
+  },
+  {
+    "path": "integrity/run_integrity.json",
+    "bytes": 215,
+    "sha256": "9f9c6aa7c23f2eda6a3037557bef460a3546461b2cc1e7608ba394ff25619d3e"
+  },
+  {
+    "path": "logs/execution.log",
+    "bytes": 53,
+    "sha256": "b87a8051de614ec4a57a915d163ba560d9e248c00b734e7759d356f845b5e761"
+  },
+  {
+    "path": "metadata/config.json",
+    "bytes": 1303,
+    "sha256": "c247cf09ca0a7c8433dbcf478a756f7a2cd14a24661ba18f9c657a6084d08045"
+  },
+  {
+    "path": "metadata/environment.json",
+    "bytes": 310,
+    "sha256": "221d92bed9e11610ed5a06b5cbc09825c52d334c2cdbebd5201c2d4495df8b37"
+  },
+  {
+    "path": "processed_results/summary.json",
+    "bytes": 1375,
+    "sha256": "f3abee7d0579b0e35c6dc9a98d092b943896ba8b1685b963cdeda7ad06483768"
+  },
+  {
+    "path": "raw_results/final_profile_constant_matched_local_nx128.csv",
+    "bytes": 8986,
+    "sha256": "8aa821f47095efe9db8bb702714b286957aa15197eb57db1efd41571a08ea49c"
+  },
+  {
+    "path": "raw_results/final_profile_constant_mixed_nx128.csv",
+    "bytes": 8946,
+    "sha256": "35a399b595ad8a33bae6a793e04d55006285dd6acb2980bff2210cf9159e3323"
+  },
+  {
+    "path": "raw_results/final_profile_variable_matched_local_nx128.csv",
+    "bytes": 8997,
+    "sha256": "1f0d76c34975e4330c0bfce2edae25ab86a12e6e428e70e15dc9909f6684b68d"
+  },
+  {
+    "path": "raw_results/final_profile_variable_mixed_nx128.csv",
+    "bytes": 8995,
+    "sha256": "372b92a8a21caf84dd12bf870b583c9eedfb574942dc85fca9986dfe20d5f5ae"
+  },
+  {
+    "path": "raw_results/metrics_by_condition.csv",
+    "bytes": 3320,
+    "sha256": "5cdb2f3f9da792aa269ae836151eee45568661ff16b67d49ca04a074e990d1ed"
+  },
+  {
+    "path": "raw_results/timeseries_constant_matched_local_nx128.csv",
+    "bytes": 25822,
+    "sha256": "fc66651470a0be5b28371f513522995e0983acf22d5d3fad170c25e38f79c5f4"
+  },
+  {
+    "path": "raw_results/timeseries_constant_mixed_nx128.csv",
+    "bytes": 25837,
+    "sha256": "199467ba0cf0a5a2ab0db08838395551e6a209d61c8674b3b18a6e3c54722238"
+  },
+  {
+    "path": "raw_results/timeseries_variable_matched_local_nx128.csv",
+    "bytes": 31350,
+    "sha256": "f016419b0bda343840a76d004f50178b71812b09abba5bf023ffb07ef232c89e"
+  },
+  {
+    "path": "raw_results/timeseries_variable_mixed_nx128.csv",
+    "bytes": 31375,
+    "sha256": "d4d1cad53a6a82c2ae45d82665692c4707e7197225597fe6ba4730f61fd475e1"
+  }
+]

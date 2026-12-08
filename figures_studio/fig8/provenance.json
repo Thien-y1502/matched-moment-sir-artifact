@@ -1,0 +1,36 @@
+{
+  "stem": "fig8",
+  "preset": "springer_snjnl",
+  "style_version": "V2_LaTeX_Serif_Ortho",
+  "generated_utc": "2026-12-08T18:00:28.864729+00:00",
+  "dpi_png": 600,
+  "outputs": {
+    "pdf": {
+      "file": "fig8.pdf",
+      "sha256": "4d1755c573cf651aa247af624a1dfc9b53f926c30bd0a7841206030c7b65ebb2"
+    },
+    "svg": {
+      "file": "fig8.svg",
+      "sha256": "36a37e99471f6a1558eecde2bc9192abc493216d07352cbf9e6d3c80fde8e401"
+    },
+    "png": {
+      "file": "fig8.png",
+      "sha256": "df4b97d3d1087c43941fa3b05090f7951dd9f3204e92ea8a122ead33e112ae9d"
+    }
+  },
+  "source_csvs": [
+    {
+      "path": "2d_anisotropic_snapshots_n64.npz",
+      "sha256": "9dd1d0da8c60dd837b4a0e253ec2dd793f88fdb58b71b3e0c91df80e618bea7a"
+    },
+    {
+      "path": "2d_anisotropic_radial_spectrum_n64.csv",
+      "sha256": "4e5153e233ffcbc31c9baabef991562b1be1fb5d69de7fd7161147a8a5db3697"
+    },
+    {
+      "path": "2d_anisotropic_interactions.csv",
+      "sha256": "ca7497000cfd6e424eca21aa526fab7bc9c13a0161eb84e66106c85676b160ed"
+    }
+  ],
+  "notes": "2D anisotropic urban-suburban torus snapshots, directional spectra, and 32x32..96x96 grid convergence."
+}

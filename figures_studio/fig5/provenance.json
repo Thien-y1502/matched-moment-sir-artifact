@@ -1,0 +1,32 @@
+{
+  "stem": "fig5",
+  "preset": "springer_snjnl",
+  "style_version": "V2_LaTeX_Serif_Ortho",
+  "generated_utc": "2026-12-08T17:58:58.832818+00:00",
+  "dpi_png": 600,
+  "outputs": {
+    "pdf": {
+      "file": "fig5.pdf",
+      "sha256": "b5f5156819c206b34dcd4d8f4a5aa7c53a48e67658e35def0ab36715d7279bdb"
+    },
+    "svg": {
+      "file": "fig5.svg",
+      "sha256": "7261ea6752e36c9d780a0935e1d6962e9021644d30706ad10d0dd559758f8c21"
+    },
+    "png": {
+      "file": "fig5.png",
+      "sha256": "a439d129fd12e6821156227e21382f5ca7a2522177ca972d9d819d7116193ef6"
+    }
+  },
+  "source_csvs": [
+    {
+      "path": "plot_data.csv",
+      "sha256": "4c0d2f2a43204bc4e33777ec3f9937b6849941af81c6c728cbcc858db77e6d31"
+    },
+    {
+      "path": "2d_snapshots_n64.npz",
+      "sha256": "522654135dd5b317fa6972f81d5124bab9ada3b0c8bb8830932c7d94ca81b47b"
+    }
+  ],
+  "notes": "2D variable-order infected density snapshots and radial Fourier spectral decay."
+}

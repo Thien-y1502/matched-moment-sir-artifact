@@ -1,0 +1,28 @@
+{
+  "stem": "fig3",
+  "preset": "springer_snjnl",
+  "style_version": "V2_LaTeX_Serif_Ortho",
+  "generated_utc": "2026-12-08T17:55:49.930944+00:00",
+  "dpi_png": 600,
+  "outputs": {
+    "pdf": {
+      "file": "fig3.pdf",
+      "sha256": "213ef07e2c1d447f466ebe395ae0b7a23285e4635ebcb03e7f6943c18f51b00c"
+    },
+    "svg": {
+      "file": "fig3.svg",
+      "sha256": "c41783e428718a8809e4a833cd18ada52b37b988d438b3b292ff83fa4732e60f"
+    },
+    "png": {
+      "file": "fig3.png",
+      "sha256": "4d0d45e10823030534d30ad4224cfd7900ab30fac3b2a6d7f4b5aa0b88f44aa5"
+    }
+  },
+  "source_csvs": [
+    {
+      "path": "plot_data.csv",
+      "sha256": "9be7c5164877b138bd052d1fe24d1ee365326019cf01fde257b670ce39fea0af"
+    }
+  ],
+  "notes": "1D Regime B trajectories and sign-reversing instantaneous vs cumulative DiD."
+}

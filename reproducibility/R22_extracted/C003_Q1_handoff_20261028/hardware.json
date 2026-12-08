@@ -1,0 +1,9 @@
+{
+  "provider": "Google Colab",
+  "session": "listq1-c003-confirm-20261028-r2",
+  "machine_shape": "STANDARD",
+  "accelerator": "NONE",
+  "cpu_count": 2,
+  "gpu_requested": false,
+  "resource_cap_seconds": 1200
+}

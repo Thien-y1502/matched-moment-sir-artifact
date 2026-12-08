@@ -1,0 +1,97 @@
+[
+  {
+    "path": "figure_data/interaction_convergence.csv",
+    "bytes": 178,
+    "sha256": "d0d5415905c7af32e64227eb1d799ebcebc3cb1089a3cf12c130f95df717bf20"
+  },
+  {
+    "path": "figure_data/spectral_symbols.csv",
+    "bytes": 146,
+    "sha256": "a0968f1ddcdadde882cd597921160b94f6c4b1631446a1b9c0417cffabc3bc47"
+  },
+  {
+    "path": "figure_data/summary.json",
+    "bytes": 1226,
+    "sha256": "475a673c9c4e77db391c596c67364538163eb0e6dc641e91a9a088d808e71765"
+  },
+  {
+    "path": "figures/figure_1_interaction_convergence.pdf",
+    "bytes": 14428,
+    "sha256": "e077b767253835eaf867ca123abfa507059cf87623e862b36c4876e931385fc1"
+  },
+  {
+    "path": "figures/figure_1_interaction_convergence.png",
+    "bytes": 73436,
+    "sha256": "c99b43472ad3532af2be29140d6a82d77e1e8d2b1ed3e6de224157654cf1a015"
+  },
+  {
+    "path": "figures/figure_1_interaction_convergence.svg",
+    "bytes": 35427,
+    "sha256": "e35fecd04fbbbdd5a23526e946e5fdd5306985916b32625b393450c55d038a6a"
+  },
+  {
+    "path": "figures/figure_2_spectral_gap.pdf",
+    "bytes": 15149,
+    "sha256": "68df4ab27253a33153c4283332772f166eed58b6eb0ebfd6d0e37e1448e8be14"
+  },
+  {
+    "path": "figures/figure_2_spectral_gap.png",
+    "bytes": 81574,
+    "sha256": "43342eae2887acdbb82295885de7ae6ccd80de9d1463cc32ac65c09da8f91103"
+  },
+  {
+    "path": "figures/figure_2_spectral_gap.svg",
+    "bytes": 35347,
+    "sha256": "ef6d7781f2593c8b456f2f27513ff5e3ee456e1082cd6310468e9125b75e26a2"
+  },
+  {
+    "path": "integrity/run_integrity.json",
+    "bytes": 165,
+    "sha256": "520a283a9875fe48180cd30c45dd2f505e4345730aa9a81307fab4107a56f26e"
+  },
+  {
+    "path": "logs/execution.log",
+    "bytes": 55,
+    "sha256": "6329ef3f83c915fe9d63f0da2b5f31a6489e7d1324f31b542795ae0043b22b92"
+  },
+  {
+    "path": "metadata/config.json",
+    "bytes": 674,
+    "sha256": "3fa3a967f0e4c91374d5167ad019f0c4a34a63f5347821c31db99e8f5deddb0f"
+  },
+  {
+    "path": "metadata/environment.json",
+    "bytes": 291,
+    "sha256": "da0f273341eedecb3e9ac8c9a7ca57790e46107433746e8c3239bd38dfc5d916"
+  },
+  {
+    "path": "processed_results/summary.json",
+    "bytes": 1226,
+    "sha256": "475a673c9c4e77db391c596c67364538163eb0e6dc641e91a9a088d808e71765"
+  },
+  {
+    "path": "raw_results/metrics_by_condition.csv",
+    "bytes": 1557,
+    "sha256": "03c8d4da609c26bdc14de3e9579513a4ee6efc9212a671d955ef822bf1c47cba"
+  },
+  {
+    "path": "raw_results/timeseries_constant_gaussian_nx48.csv",
+    "bytes": 8232,
+    "sha256": "ad0a89e83de3fbdc9c192ef1e9ed6404d19ec237e9ea59c9e240a6e66e8827aa"
+  },
+  {
+    "path": "raw_results/timeseries_constant_laplace_nx48.csv",
+    "bytes": 8232,
+    "sha256": "9db3664c204c89eb05ae91e2ac21931c1e259109c008b296ed726e1758a40fb2"
+  },
+  {
+    "path": "raw_results/timeseries_variable_gaussian_nx48.csv",
+    "bytes": 8232,
+    "sha256": "fcb461fab441a91fa4885ca68382d943e9c4234baae8ddec1fd42e05985368bd"
+  },
+  {
+    "path": "raw_results/timeseries_variable_laplace_nx48.csv",
+    "bytes": 8232,
+    "sha256": "899756a4283fb60374e0de4b81b9bfc9231d8e079c654498681b340b4d37e769"
+  }
+]

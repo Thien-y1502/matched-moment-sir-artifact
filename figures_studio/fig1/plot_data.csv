@@ -1,0 +1,6 @@
+component,role,domain
+Caputo_Memory,Common type-I variable-order derivative,0 < alpha(t) < 1
+Local_Diffusion,Matched second-moment 5-pt/3-pt Laplacian,m4_eff = m2 * h^2
+Gaussian_Nonlocal,Compact truncated Gaussian convolution,"m4_G ~ 3*m2^2 (1D), 2*M2^2 (2D)"
+Laplace_Nonlocal,Bisection-matched exponential convolution,"m4_L ~ 6*m2^2 (1D), 10/3*M2^2 (2D)"
+Factorial_DiD,2x3 Difference-in-Differences estimand,Local -> Gaussian -> Laplace

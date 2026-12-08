@@ -1,0 +1,152 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc}
+
+% Okabe-Ito publication palette
+\definecolor{oiBlue}{RGB}{0,114,178}
+\definecolor{oiSky}{RGB}{86,180,233}
+\definecolor{oiGreen}{RGB}{0,158,115}
+\definecolor{oiOrange}{RGB}{230,159,0}
+\definecolor{oiVerm}{RGB}{213,94,0}
+\definecolor{oiPurple}{RGB}{204,121,167}
+\definecolor{oiInk}{RGB}{26,31,44}
+\definecolor{oiSlate}{RGB}{82,96,117}
+
+\begin{document}
+\begin{tikzpicture}[
+    font=\small,
+    >=Stealth,
+    line cap=round,
+    line join=round,
+    panelbox/.style={
+        draw=#1!65!black, line width=0.85pt, rounded corners=3pt,
+        fill=#1!7!white, align=center, inner sep=6pt
+    },
+    subbox/.style={
+        draw=#1!75!black, line width=0.8pt, rounded corners=2.5pt,
+        fill=#1!10!white, align=center, inner sep=4.5pt, minimum height=1.30cm
+    },
+    arrow/.style={-{Stealth[length=2.2mm,width=1.5mm]}, line width=0.9pt, color=oiInk},
+    dasharrow/.style={-{Stealth[length=2.1mm,width=1.4mm]}, line width=0.85pt, dashed, color=#1!85!black},
+    pheader/.style={font=\bfseries\normalsize, text=oiInk}
+]
+
+% =================== PANEL (a) ===================
+\node[pheader] (pa) at (0, 5.45) {(a) Heterogeneous SIR \& Caputo Memory};
+
+\node[panelbox=oiPurple, minimum width=7.20cm] (caputo) at (0, 3.95) {
+    \textbf{Common Type-I Caputo Memory}\\[2pt]
+    {\footnotesize ${}^{C}D_t^{\alpha(t)} u$: constant $\alpha_C$ vs.\ oscillatory $\alpha_V(t)$}\\
+    {\footnotesize Reweights history via L1 kernel $a_k^{(n)}(\alpha_n)$}
+};
+
+\node[subbox=oiBlue, minimum width=1.58cm] (Sbox) at (-2.70, 1.50) {
+    \textbf{\textcolor{oiBlue}{$S(\mathbf{x},t)$}}\\[1pt]
+    {\footnotesize Susceptible}\\
+    {\footnotesize $A(\mathbf{x})-\mu S$}
+};
+\node[subbox=oiOrange, minimum width=1.58cm] (Ibox) at (0.0, 1.50) {
+    \textbf{\textcolor{oiVerm}{$I(\mathbf{x},t)$}}\\[1pt]
+    {\footnotesize Infected}\\
+    {\footnotesize $D_I\Delta I - \nu I$}
+};
+\node[subbox=oiGreen, minimum width=1.58cm] (Rbox) at (2.70, 1.50) {
+    \textbf{\textcolor{oiGreen}{$R(\mathbf{x},t)$}}\\[1pt]
+    {\footnotesize Recovered}\\
+    {\footnotesize $-\mu R$}
+};
+
+\node[panelbox=oiSlate, minimum width=7.20cm] (space) at (0, -0.95) {
+    \textbf{Compartment-Specific Spatial Coupling}\\[2pt]
+    {\footnotesize $\bullet\ S,R$: matched-$m_2$ operator $d_{S,R}\mathcal{L}_{\mathrm{op}}$}\\
+    {\footnotesize $\bullet\ I$: local Laplacian $D_I\Delta I$ ($D_I \ll d_{S,R} m_2/2$)}\\
+    {\footnotesize $\bullet\ \mathbb{T}^d$: $d=1$ ($N\le 128$), $d=2$ ($64^2$--$96^2$)}
+};
+
+% Orthogonal connections in Panel (a)
+\draw[dasharrow=oiPurple] ($(caputo.south)+(-2.70,0)$) -- (Sbox.north);
+\draw[dasharrow=oiPurple] (caputo.south) -- (Ibox.north);
+\draw[dasharrow=oiPurple] ($(caputo.south)+(2.70,0)$) -- (Rbox.north);
+
+\draw[arrow] (Sbox.east) -- node[above=3pt, font=\scriptsize] {$\beta(\mathbf{x})SI$} (Ibox.west);
+\draw[arrow] (Ibox.east) -- node[above=3pt, font=\scriptsize] {$\gamma I$} (Rbox.west);
+
+\draw[arrow, color=oiBlue] (Sbox.south) -- ($(space.north)+(-2.70,0)$);
+\draw[arrow, color=oiGreen] (Rbox.south) -- ($(space.north)+(2.70,0)$);
+
+\begin{scope}[on background layer]
+\node[draw=oiSlate!30, fill=oiSlate!2, rounded corners=4pt, inner sep=7pt, fit=(caputo)(Sbox)(Rbox)(space)] (boxa) {};
+\end{scope}
+
+% =================== PANEL (b) ===================
+\node[pheader] (pb) at (8.15, 5.45) {(b) Matched-$m_2$ Hierarchy \& $O(\|\xi\|^4)$ Gap};
+
+\node[panelbox=oiBlue, minimum width=6.90cm] (loc) at (8.15, 3.95) {
+    \textbf{\textcolor{oiBlue}{1.\ Local Diffusion ($\mathcal{L}_{\mathrm{loc}}$)}}\\[2pt]
+    {\footnotesize $D_{\mathrm{eq}} = d\,m_2/2$, stencil $h$: $m_4^{\mathrm{loc}} = m_2 h^2$}\\
+    {\footnotesize Strongest high-$k$ damping: $\widehat{\mathcal{L}}_{\mathrm{loc}}\sim -\frac{m_2}{2}\|\xi\|^2$}
+};
+
+\node[panelbox=oiGreen, minimum width=6.90cm] (gauss) at (8.15, 2.00) {
+    \textbf{\textcolor{oiGreen}{2.\ Gaussian Nonlocal ($\mathcal{L}_G$)}}\\[2pt]
+    {\footnotesize Compact Gaussian ($\sigma$): $m_4^G \approx 3m_2^2$ (1D), $2M_2^2$ (2D)}\\
+    {\footnotesize Intermediate damping; saturates at $-d$}
+};
+
+\node[panelbox=oiVerm, minimum width=6.90cm] (lap) at (8.15, 0.05) {
+    \textbf{\textcolor{oiVerm}{3.\ Laplace Nonlocal ($\mathcal{L}_L$)}}\\[2pt]
+    {\footnotesize Bisection-matched scale $b_N$ ($\Delta m_2 < 10^{-16}$)}\\
+    {\footnotesize Heaviest tail: $m_4^L \approx 6m_2^2$ (1D), $\frac{10}{3}M_2^2$ (2D)}
+};
+
+\node[panelbox=oiSlate, minimum width=6.90cm, inner sep=5pt] (order) at (8.15, -1.50) {
+    {\footnotesize \textbf{Universal Damping Order:} $|\lambda_{\mathrm{loc}}| > |\lambda_G| > |\lambda_L|$}\\[1pt]
+    {\footnotesize Matching $m_2$ cancels $O(\|\xi\|^2)$, preserves $O(\|\xi\|^4)$ gap}
+};
+
+\draw[arrow] (loc.south) -- node[right=4pt, font=\scriptsize] {$\Delta\widehat{\mathcal{L}} = O(\|\xi\|^4)$} (gauss.north);
+\draw[arrow] (gauss.south) -- node[right=4pt, font=\scriptsize] {$\Delta\widehat{\mathcal{L}} = O(\|\xi\|^4)$} (lap.north);
+
+\begin{scope}[on background layer]
+\node[draw=oiSlate!30, fill=oiSlate!2, rounded corners=4pt, inner sep=7pt, fit=(loc)(gauss)(lap)(order)] (boxb) {};
+\end{scope}
+
+% =================== PANEL (c) ===================
+\node[pheader] (pc) at (16.30, 5.45) {(c) $2 \times 3$ Factorial DiD \& Theory Chain};
+
+\node[panelbox=oiInk, minimum width=6.90cm] (fac) at (16.30, 3.85) {
+    \textbf{$2\times 3$ Factorial Design}\\[2pt]
+    {\footnotesize Temporal: $\{\alpha_C,\alpha_V(t)\}\times$ Spatial: $\{\mathrm{Loc}, G, L\}$}\\
+    {\footnotesize Burden $\mathcal{B}=\int_0^T\langle I(\cdot,t)\rangle\,dt$,\quad $\mathcal{I}_{\mathcal{B}}=\Delta_\alpha\mathcal{B}_{\mathrm{op}_1}-\Delta_\alpha\mathcal{B}_{\mathrm{op}_2}$}
+};
+
+\node[panelbox=oiGreen, minimum width=6.90cm] (thm) at (16.30, 1.48) {
+    \textbf{\textcolor{oiGreen}{5 Formal Guarantees}}\\[2pt]
+    {\footnotesize P1: M-matrix nonnegativity \& mass balance}\\
+    {\footnotesize T2: Matched-$m_2$ \& $O(\|\xi\|^4)$ spectral gap}\\
+    {\footnotesize T3: Discrete $L^2$ stability \& step bounds}\\
+    {\footnotesize P4--P5: L1 consistency \& sign-reversing DiD}
+};
+
+\node[panelbox=oiOrange, minimum width=6.90cm] (emp) at (16.30, -0.95) {
+    \textbf{\textcolor{oiVerm}{Multi-Regime Validation}}\\[2pt]
+    {\footnotesize Frozen 1D baselines ($-0.767\%$, $+0.255\%$)}\\
+    {\footnotesize 1D sweeps ($0.04\%\to 3.76\%$) \& isotropic 2D ($+4.61\%$)}\\
+    {\footnotesize Anisotropic 2D urban--suburban ($+0.644\%$, $N\le 96$)}
+};
+
+\draw[arrow] (fac.south) -- (thm.north);
+\draw[arrow] (thm.south) -- (emp.north);
+
+\begin{scope}[on background layer]
+\node[draw=oiSlate!30, fill=oiSlate!2, rounded corners=4pt, inner sep=7pt, fit=(fac)(thm)(emp)] (boxc) {};
+\end{scope}
+
+% Subtle vertical separators in clean whitespace gaps
+\draw[dashed, color=oiSlate!45, line width=0.7pt] (4.075, -2.25) -- (4.075, 5.65);
+\draw[dashed, color=oiSlate!45, line width=0.7pt] (12.225, -2.25) -- (12.225, 5.65);
+
+\end{tikzpicture}
+\end{document}

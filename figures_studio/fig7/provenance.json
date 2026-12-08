@@ -1,0 +1,36 @@
+{
+  "stem": "fig7",
+  "preset": "springer_snjnl",
+  "style_version": "V2_LaTeX_Serif_Ortho",
+  "generated_utc": "2026-12-08T17:59:04.851181+00:00",
+  "dpi_png": 600,
+  "outputs": {
+    "pdf": {
+      "file": "fig7.pdf",
+      "sha256": "5f34b7a0835fa1743562e87c6eb670c816b7e07f497c781e806c0893cd00fa06"
+    },
+    "svg": {
+      "file": "fig7.svg",
+      "sha256": "05a07529bbb96a4af81070da84f83a8dc9f48dcefcca2e4e3579c3abe6730204"
+    },
+    "png": {
+      "file": "fig7.png",
+      "sha256": "fe7ba9f635140ecdd44a9a1a4e93cb3c3c5798825d456c33f6b46fd82d6e839c"
+    }
+  },
+  "source_csvs": [
+    {
+      "path": "plot_data.csv",
+      "sha256": "ca0021e85e60adcc5294f8742932f5c0eaed9a7e0499db37e366451526b5e655"
+    },
+    {
+      "path": "1d_unified_interactions.csv",
+      "sha256": "dac302ad8786d6df26a3e8b7d3a13219181929544b6dd816bae843f1ff84a622"
+    },
+    {
+      "path": "2d_unified_interactions.csv",
+      "sha256": "e5914d4c287bc8e116e873579cee8290b24691ccb43d4e540f5d70a5e398b4a2"
+    }
+  ],
+  "notes": "1D and 2D spatial grid convergence and temporal step-refinement stability."
+}
