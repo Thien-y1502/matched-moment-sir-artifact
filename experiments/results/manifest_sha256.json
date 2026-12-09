@@ -1,107 +1,25 @@
-[
-  {
-    "file": "1d_operator_symbols_nx128.csv",
-    "bytes": 9292,
-    "sha256": "9510966ca258b1f52765c1a25474c5862bda89fcc3e28d1235d7f29cfdba4908"
-  },
-  {
-    "file": "1d_regime_sweep_het_amp.csv",
-    "bytes": 3340,
-    "sha256": "85ddf6cad2a3dbe7cb085508b41ebb590b42a2f54972fe9be535603fe01b35bd"
-  },
-  {
-    "file": "1d_regime_sweep_sigma_wr.csv",
-    "bytes": 2414,
-    "sha256": "fbbe151add85dd2f195ed642838c623580aef344099e4590d60c3fe81213f749"
-  },
-  {
-    "file": "1d_temporal_convergence.csv",
-    "bytes": 1023,
-    "sha256": "980b0e309ca34891e8872112114eadb9b8ef41017ed6f1ab5c6707786247f682"
-  },
-  {
-    "file": "1d_unified_3op_metrics.csv",
-    "bytes": 8765,
-    "sha256": "88136a608c5a83366c5d9a37750d4231a52b7698790629c4b34254ea428f30fc"
-  },
-  {
-    "file": "1d_unified_interactions.csv",
-    "bytes": 1740,
-    "sha256": "dac302ad8786d6df26a3e8b7d3a13219181929544b6dd816bae843f1ff84a622"
-  },
-  {
-    "file": "2d_anisotropic_3op_metrics.csv",
-    "bytes": 6854,
-    "sha256": "0630ee7b944615a27880b1d82ec24a438e81456f8af71e09f6da737fca462769"
-  },
-  {
-    "file": "2d_anisotropic_interactions.csv",
-    "bytes": 1104,
-    "sha256": "ca7497000cfd6e424eca21aa526fab7bc9c13a0161eb84e66106c85676b160ed"
-  },
-  {
-    "file": "2d_anisotropic_radial_spectrum_n64.csv",
-    "bytes": 12782,
-    "sha256": "4e5153e233ffcbc31c9baabef991562b1be1fb5d69de7fd7161147a8a5db3697"
-  },
-  {
-    "file": "2d_anisotropic_snapshots_n64.npz",
-    "bytes": 399821,
-    "sha256": "9dd1d0da8c60dd837b4a0e253ec2dd793f88fdb58b71b3e0c91df80e618bea7a"
-  },
-  {
-    "file": "2d_anisotropic_spectral_error_n64.csv",
-    "bytes": 1089,
-    "sha256": "df6f8f060beb8cfe2894e54fe6f3ebc60250a83871373d9ea24e375f195015f0"
-  },
-  {
-    "file": "2d_anisotropic_summary.json",
-    "bytes": 10047,
-    "sha256": "cbf7de6c5a76be7f3402d72df6dadd334d56681dd1fb40663db64f40324d8c90"
-  },
-  {
-    "file": "2d_anisotropic_timeseries_n64.csv",
-    "bytes": 123879,
-    "sha256": "bc751523dad3f68be2762653d522ec68492ac80aa24c3c24af70a7367253c4e7"
-  },
-  {
-    "file": "2d_radial_spectrum_n64.csv",
-    "bytes": 4406,
-    "sha256": "f4304b76152682f2408d06d073b457c17d0fd36702ccfc2c47a502999e692b1d"
-  },
-  {
-    "file": "2d_snapshots_n64.npz",
-    "bytes": 271674,
-    "sha256": "522654135dd5b317fa6972f81d5124bab9ada3b0c8bb8830932c7d94ca81b47b"
-  },
-  {
-    "file": "2d_timeseries_n64.csv",
-    "bytes": 52767,
-    "sha256": "cd6f8e9b7f375a6391590e5f125f58b3a868aead5e1aa731ce4af1aac6979b50"
-  },
-  {
-    "file": "2d_unified_3op_metrics.csv",
-    "bytes": 4907,
-    "sha256": "6b748538c59452a39c6532b43e77b7d6e6b9d8e5c7abd57ee5c23b9fa6a71ac2"
-  },
-  {
-    "file": "2d_unified_interactions.csv",
-    "bytes": 870,
-    "sha256": "e5914d4c287bc8e116e873579cee8290b24691ccb43d4e540f5d70a5e398b4a2"
-  },
-  {
-    "file": "environment.json",
-    "bytes": 273,
-    "sha256": "7f122fa0e18f0683472b0c4b14ccf10ca0588a6bb12b69136a7505786e83d88a"
-  },
-  {
-    "file": "frozen_baseline_reconciliation.json",
-    "bytes": 156,
-    "sha256": "1b7ede4b2b5c39b1e4b46a7ddf11bf970b8ab0c703b382e306f677a59d456981"
-  },
-  {
-    "file": "theory_sympy_verification.json",
-    "bytes": 373,
-    "sha256": "f3183667c8f25dda494ed585bb3891c5f6eb5e4ce2c297ad98869e164dea78e9"
-  }
-]
+{
+  "1d_operator_symbols_nx128.csv": "9510966ca258b1f52765c1a25474c5862bda89fcc3e28d1235d7f29cfdba4908",
+  "1d_regime_sweep_het_amp.csv": "85ddf6cad2a3dbe7cb085508b41ebb590b42a2f54972fe9be535603fe01b35bd",
+  "1d_regime_sweep_sigma_wr.csv": "fbbe151add85dd2f195ed642838c623580aef344099e4590d60c3fe81213f749",
+  "1d_temporal_convergence.csv": "980b0e309ca34891e8872112114eadb9b8ef41017ed6f1ab5c6707786247f682",
+  "1d_unified_3op_metrics.csv": "88136a608c5a83366c5d9a37750d4231a52b7698790629c4b34254ea428f30fc",
+  "1d_unified_interactions.csv": "dac302ad8786d6df26a3e8b7d3a13219181929544b6dd816bae843f1ff84a622",
+  "2d_anisotropic_3op_metrics.csv": "0630ee7b944615a27880b1d82ec24a438e81456f8af71e09f6da737fca462769",
+  "2d_anisotropic_interactions.csv": "ca7497000cfd6e424eca21aa526fab7bc9c13a0161eb84e66106c85676b160ed",
+  "2d_anisotropic_radial_spectrum_n64.csv": "4e5153e233ffcbc31c9baabef991562b1be1fb5d69de7fd7161147a8a5db3697",
+  "2d_anisotropic_snapshots_n64.npz": "9dd1d0da8c60dd837b4a0e253ec2dd793f88fdb58b71b3e0c91df80e618bea7a",
+  "2d_anisotropic_spectral_error_n64.csv": "df6f8f060beb8cfe2894e54fe6f3ebc60250a83871373d9ea24e375f195015f0",
+  "2d_anisotropic_summary.json": "cbf7de6c5a76be7f3402d72df6dadd334d56681dd1fb40663db64f40324d8c90",
+  "2d_anisotropic_timeseries_n64.csv": "bc751523dad3f68be2762653d522ec68492ac80aa24c3c24af70a7367253c4e7",
+  "2d_radial_spectrum_n64.csv": "f4304b76152682f2408d06d073b457c17d0fd36702ccfc2c47a502999e692b1d",
+  "2d_snapshots_n64.npz": "522654135dd5b317fa6972f81d5124bab9ada3b0c8bb8830932c7d94ca81b47b",
+  "2d_timeseries_n64.csv": "cd6f8e9b7f375a6391590e5f125f58b3a868aead5e1aa731ce4af1aac6979b50",
+  "2d_unified_3op_metrics.csv": "6b748538c59452a39c6532b43e77b7d6e6b9d8e5c7abd57ee5c23b9fa6a71ac2",
+  "2d_unified_interactions.csv": "e5914d4c287bc8e116e873579cee8290b24691ccb43d4e540f5d70a5e398b4a2",
+  "environment.json": "7f122fa0e18f0683472b0c4b14ccf10ca0588a6bb12b69136a7505786e83d88a",
+  "frozen_baseline_reconciliation.json": "1b7ede4b2b5c39b1e4b46a7ddf11bf970b8ab0c703b382e306f677a59d456981",
+  "sensitivity_checks.json": "e2884073eb23c468a32865a34a582e35dc26ee09063cecb89d991f0d8e69bb5a",
+  "sweep_2b_burdens.csv": "ee6403907a3300c3d06c6065b74c0f967ba29d54f0968ef76cdfbdbb9178b7c8",
+  "theory_sympy_verification.json": "f3183667c8f25dda494ed585bb3891c5f6eb5e4ce2c297ad98869e164dea78e9"
+}
