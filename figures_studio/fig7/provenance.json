@@ -2,20 +2,20 @@
   "stem": "fig7",
   "preset": "springer_snjnl",
   "style_version": "V2_LaTeX_Serif_Ortho",
-  "generated_utc": "2026-12-08T17:59:04.851181+00:00",
+  "generated_utc": "2026-12-09T03:04:17.108126+00:00",
   "dpi_png": 600,
   "outputs": {
     "pdf": {
       "file": "fig7.pdf",
-      "sha256": "5f34b7a0835fa1743562e87c6eb670c816b7e07f497c781e806c0893cd00fa06"
+      "sha256": "4d5cab8dff7128eaa1c49f035a3c67ca0c4737a5cc4909046963447921b8a2e3"
     },
     "svg": {
       "file": "fig7.svg",
-      "sha256": "05a07529bbb96a4af81070da84f83a8dc9f48dcefcca2e4e3579c3abe6730204"
+      "sha256": "1882df1826b201918e87fee1b486e67cf3b1ce0e43d3247642cb95b9384f4a6e"
     },
     "png": {
       "file": "fig7.png",
-      "sha256": "fe7ba9f635140ecdd44a9a1a4e93cb3c3c5798825d456c33f6b46fd82d6e839c"
+      "sha256": "01f38320588d41b8eb66616a55d0e2fd968d1754dd055863b9cd706605b10768"
     }
   },
   "source_csvs": [
@@ -32,5 +32,5 @@
       "sha256": "e5914d4c287bc8e116e873579cee8290b24691ccb43d4e540f5d70a5e398b4a2"
     }
   ],
-  "notes": "1D and 2D spatial grid convergence and temporal step-refinement stability."
+  "notes": "1D and 2D spatial grid convergence and temporal step-refinement stability with external top legends."
 }

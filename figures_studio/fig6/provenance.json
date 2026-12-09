@@ -2,20 +2,20 @@
   "stem": "fig6",
   "preset": "springer_snjnl",
   "style_version": "V2_LaTeX_Serif_Ortho",
-  "generated_utc": "2026-12-08T17:59:01.799906+00:00",
+  "generated_utc": "2026-12-09T03:06:09.011084+00:00",
   "dpi_png": 600,
   "outputs": {
     "pdf": {
       "file": "fig6.pdf",
-      "sha256": "cf6e030328c2d7c15a586585505d2eda71662a165bb5b933ebeb43124c07e706"
+      "sha256": "b818837304802f831b84f4120713d0e5a9fd49a36b6453f7f24388656d8bef96"
     },
     "svg": {
       "file": "fig6.svg",
-      "sha256": "a099fe42b9864ef95c8cf1a0f10b19c45fbc2b73bf379c2f5fcf01b280ca7d13"
+      "sha256": "dcdb137b8d6143f7bfacbb7ffa6b9bb6fc3703cbb65e659a8261441428e6c4cc"
     },
     "png": {
       "file": "fig6.png",
-      "sha256": "69bf5207d5762e71ec166b9527de2fece0ab1eecca960e5717a1974bef4f5e11"
+      "sha256": "1ae34bae17910ddb5a831a71f5e2fd6995a64e3a76b22beb4608740bba800dfe"
     }
   },
   "source_csvs": [
@@ -28,5 +28,5 @@
       "sha256": "cd6f8e9b7f375a6391590e5f125f58b3a868aead5e1aa731ce4af1aac6979b50"
     }
   ],
-  "notes": "Unified 3-operator step interaction hierarchy and 2D 64x64 instantaneous/cumulative DiD."
+  "notes": "Unified 3-operator step interaction hierarchy and 2D 64x64 instantaneous/cumulative DiD with external legends."
 }

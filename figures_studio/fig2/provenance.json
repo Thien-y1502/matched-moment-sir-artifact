@@ -2,20 +2,20 @@
   "stem": "fig2",
   "preset": "springer_snjnl",
   "style_version": "V2_LaTeX_Serif_Ortho",
-  "generated_utc": "2026-12-08T17:58:53.211970+00:00",
+  "generated_utc": "2026-12-09T03:04:01.066546+00:00",
   "dpi_png": 600,
   "outputs": {
     "pdf": {
       "file": "fig2.pdf",
-      "sha256": "f7672a4c31212901724e18f041853bbd6045f2d7e293495e049fbe74bc6c51a0"
+      "sha256": "46f574d3ec133afe6930cd5fa549ef30e7c0b939973fa3289f94fd4c3b0ccbc7"
     },
     "svg": {
       "file": "fig2.svg",
-      "sha256": "69a55700dc9ee9d26264fa026c50d77d2fe743c76107887c97622bbbd53811f8"
+      "sha256": "edca21a3bd6d802c2998daba115f496b925de62f4849d9c04ac589efa54a86cc"
     },
     "png": {
       "file": "fig2.png",
-      "sha256": "e633b90d138567ebdd7fa61e131ee73debc40c85d57788e68afd1af98217c75e"
+      "sha256": "4807c2a56f6a75936e4046967d36cf9239f3ce8d21360b001fbc8255e94a45bd"
     }
   },
   "source_csvs": [
@@ -24,5 +24,5 @@
       "sha256": "855c0aaba5d822aa8713a0959e5bef13f2f0ebd07514baab34ab16759afa17a1"
     }
   ],
-  "notes": "1D matched-m2 kernel profiles and exact Fourier operator symbols (cmr10)."
+  "notes": "1D matched-m2 kernel profiles, full Fourier symbols, and dedicated q<=8 zoom panel with external top legend (cmr10)."
 }

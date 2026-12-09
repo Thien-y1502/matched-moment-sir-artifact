@@ -18,17 +18,17 @@ def main() -> None:
     df_bar = pd.read_csv(HERE / "plot_data.csv")
     df_ts = pd.read_csv(RESULTS / "2d_timeseries_n64.csv")
 
-    fig, axes = plt.subplots(1, 2, figsize=(9.6, 3.85))
-    fig.subplots_adjust(wspace=0.29, bottom=0.18, top=0.88, left=0.08, right=0.91)
+    fig, axes = plt.subplots(1, 2, figsize=(10.2, 4.35))
+    fig.subplots_adjust(wspace=0.30, bottom=0.16, top=0.73, left=0.075, right=0.91)
 
     ax = axes[0]
     style_axes(ax, grid=None)
     ax.grid(True, axis="y", linestyle=":", linewidth=0.65, alpha=0.45)
     x = np.arange(len(df_bar))
     w = 0.25
-    b1 = ax.bar(x - w, df_bar["loc_gauss_pct"], width=w, color=OI["blue"], label=r"$\mathcal{I}_{\mathcal{B}}(\mathrm{loc},G)$ (%)")
-    b2 = ax.bar(x, df_bar["gauss_lap_pct"], width=w, color=OI["green"], label=r"$\mathcal{I}_{\mathcal{B}}(G,L)$ (%)")
-    b3 = ax.bar(x + w, df_bar["loc_lap_pct"], width=w, color=OI["vermilion"], label=r"Total $\mathcal{I}_{\mathcal{B}}(\mathrm{loc},L)$ (%)")
+    b1 = ax.bar(x - w, df_bar["loc_gauss_pct"], width=w, color=OI["blue"], label=r"$\mathcal{I}_{\mathcal{B}}(\mathrm{loc},G)$")
+    b2 = ax.bar(x, df_bar["gauss_lap_pct"], width=w, color=OI["green"], label=r"$\mathcal{I}_{\mathcal{B}}(G,L)$")
+    b3 = ax.bar(x + w, df_bar["loc_lap_pct"], width=w, color=OI["vermilion"], label=r"Total $\mathcal{I}_{\mathcal{B}}(\mathrm{loc},L)$")
     for bars in (b1, b2, b3):
         for rect in bars:
             h = rect.get_height()
@@ -37,10 +37,18 @@ def main() -> None:
 
     ax.set_xticks(x)
     ax.set_xticklabels(["1D Regime A\n($N=128$)", "1D Regime B\n($N=128$)", r"2D Torus" + "\n" + r"($64\times 64$)"])
-    ax.set_ylim(0.0, 5.35)
+    ax.set_ylim(0.0, 5.20)
     ax.set_ylabel(r"Relative step interaction (%)")
-    ax.set_title(r"(a) Unified 3-Operator Step Interactions Across Regimes")
-    ax.legend(loc="upper left", frameon=True)
+    ax.set_title(r"(a) Unified 3-Operator Step Interactions", pad=44)
+    ax.legend(
+        loc="lower center",
+        bbox_to_anchor=(0.5, 1.02),
+        ncol=3,
+        frameon=True,
+        columnspacing=0.8,
+        handlelength=1.4,
+        fontsize=8.6,
+    )
 
     ax2 = axes[1]
     style_axes(ax2)
@@ -56,23 +64,33 @@ def main() -> None:
     ax2.set_xlim(0.0, 12.0)
     ax2.set_xlabel(r"Dimensionless time $t$")
     ax2.set_ylabel(r"2D Instantaneous DiD ($\times 10^{-3}$)")
-    ax2.set_title(r"(b) 2D $64\times 64$ Instantaneous & Cumulative DiD")
+    ax2.set_title(r"(b) 2D $64\times 64$ Instantaneous & Cumulative DiD", pad=44)
 
     ax2_r = ax2.twinx()
     ax2_r.spines["top"].set_visible(False)
-    l3, = ax2_r.plot(t, cum_lg * 1e3, color=OI["sky"], lw=1.9, ls="-.", label=r"2D Cumul. $\mathcal{C}_{\mathrm{loc},G}(t)$ ($\times 10^{-3}$)")
-    l4, = ax2_r.plot(t, cum_gl * 1e3, color=OI["orange"], lw=1.9, ls="-.", label=r"2D Cumul. $\mathcal{C}_{G,L}(t)$ ($\times 10^{-3}$)")
+    l3, = ax2_r.plot(t, cum_lg * 1e3, color=OI["sky"], lw=1.9, ls="-.", label=r"2D Cumul. $\mathcal{C}_{\mathrm{loc},G}$ ($\times 10^{-3}$)")
+    l4, = ax2_r.plot(t, cum_gl * 1e3, color=OI["orange"], lw=1.9, ls="-.", label=r"2D Cumul. $\mathcal{C}_{G,L}$ ($\times 10^{-3}$)")
     ax2_r.set_ylabel(r"2D Cumulative DiD ($\times 10^{-3}$)")
 
     lines = [l1, l2, l3, l4]
-    ax2.legend(lines, [ln.get_label() for ln in lines], loc="upper left", frameon=True, fontsize=8.8)
+    ax2.legend(
+        lines,
+        [ln.get_label() for ln in lines],
+        loc="lower center",
+        bbox_to_anchor=(0.5, 1.02),
+        ncol=2,
+        frameon=True,
+        columnspacing=0.9,
+        handlelength=1.7,
+        fontsize=8.6,
+    )
 
     export_figure(
         fig, HERE, "fig6",
         overleaf_pdf=PAPER_DIR / "overleaf_package" / "fig6.pdf",
         source_csvs=[HERE / "plot_data.csv", RESULTS / "2d_timeseries_n64.csv"],
         preset="springer_snjnl",
-        notes="Unified 3-operator step interaction hierarchy and 2D 64x64 instantaneous/cumulative DiD.",
+        notes="Unified 3-operator step interaction hierarchy and 2D 64x64 instantaneous/cumulative DiD with external legends.",
     )
 
 

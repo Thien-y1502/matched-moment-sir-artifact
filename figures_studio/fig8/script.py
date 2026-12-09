@@ -10,7 +10,7 @@ RESULTS = PAPER_DIR / "experiments" / "results"
 STUDIO_V2 = PAPER_DIR.parent / "_SHARED_Q1_STUDIO_V2"
 sys.path.insert(0, str(STUDIO_V2))
 
-from q1_figure_kit import OI, apply_style, export_figure, ortho_callout, style_axes  # noqa: E402
+from q1_figure_kit import OI, add_clean_lateral_callout, apply_style, export_figure, style_axes  # noqa: E402
 
 
 def main() -> None:
@@ -22,8 +22,8 @@ def main() -> None:
     beta = npz["beta_field"]
     inf_lap = npz["I_final_variable_laplace"]
 
-    fig = plt.figure(figsize=(10.6, 7.2))
-    gs = fig.add_gridspec(2, 2, wspace=0.30, hspace=0.33, left=0.08, right=0.95, bottom=0.09, top=0.93)
+    fig = plt.figure(figsize=(10.8, 8.25))
+    gs = fig.add_gridspec(2, 2, wspace=0.30, hspace=0.58, left=0.08, right=0.95, bottom=0.08, top=0.90)
 
     # (a) Anisotropic urban corridor + 3 suburban districts beta(x,y)
     ax1 = fig.add_subplot(gs[0, 0])
@@ -34,8 +34,8 @@ def main() -> None:
     ax1.set_yticks([0.0, 0.5, 1.0])
     ax1.set_xlabel(r"$x$")
     ax1.set_ylabel(r"$y$")
-    ax1.set_title(r"(a) Anisotropic $\beta(x,y)$: Corridor & Suburban Nodes")
-    ax1.legend(loc="lower left", frameon=True, fontsize=8.6)
+    ax1.set_title(r"(a) Anisotropic $\beta(x,y)$: Corridor & Nodes", pad=28)
+    ax1.legend(loc="lower center", bbox_to_anchor=(0.5, 1.02), ncol=2, frameon=True, fontsize=8.6)
     cb1 = fig.colorbar(im1, ax=ax1, fraction=0.046, pad=0.03)
     cb1.set_label(r"Transmission rate $\beta(x,y)$")
 
@@ -47,7 +47,7 @@ def main() -> None:
     ax2.set_yticks([0.0, 0.5, 1.0])
     ax2.set_xlabel(r"$x$")
     ax2.set_ylabel(r"$y$")
-    ax2.set_title(r"(b) Variable-Order Laplace $I(x,y,12)$ ($64\times 64$)")
+    ax2.set_title(r"(b) Variable-Order Laplace $I(x,y,12)$ ($64\times 64$)", pad=12)
     cb2 = fig.colorbar(im2, ax=ax2, fraction=0.046, pad=0.03)
     cb2.set_label(r"Infected density $I(x,y,12)$")
 
@@ -56,24 +56,25 @@ def main() -> None:
     style_axes(ax3)
     kr = df_spec["k_radial"].to_numpy()
     m = kr <= 18
-    ax3.semilogy(kr[m], df_spec["energy_perp_variable_local"].to_numpy()[m], color=OI["blue"], lw=2.0, marker="^", ms=4.5, label=r"$E_\perp(k_r)$ Local")
-    ax3.semilogy(kr[m], df_spec["energy_perp_variable_laplace"].to_numpy()[m], color=OI["vermilion"], lw=2.0, ls="--", marker="s", ms=4.0, label=r"$E_\perp(k_r)$ Laplace")
-    ax3.semilogy(kr[m], df_spec["energy_par_variable_local"].to_numpy()[m], color=OI["sky"], lw=1.8, ls="-.", marker="o", ms=3.8, label=r"$E_\parallel(k_r)$ Local")
-    ax3.semilogy(kr[m], df_spec["energy_par_variable_laplace"].to_numpy()[m], color=OI["green"], lw=1.8, ls=":", marker="D", ms=3.6, label=r"$E_\parallel(k_r)$ Laplace")
+    ax3.semilogy(kr[m], df_spec["energy_perp_variable_local"].to_numpy()[m], color=OI["blue"], lw=2.0, marker="^", ms=4.5, label=r"$E_\perp$ Local")
+    ax3.semilogy(kr[m], df_spec["energy_perp_variable_laplace"].to_numpy()[m], color=OI["vermilion"], lw=2.0, ls="--", marker="s", ms=4.0, label=r"$E_\perp$ Laplace")
+    ax3.semilogy(kr[m], df_spec["energy_par_variable_local"].to_numpy()[m], color=OI["sky"], lw=1.8, ls="-.", marker="o", ms=3.8, label=r"$E_\parallel$ Local")
+    ax3.semilogy(kr[m], df_spec["energy_par_variable_laplace"].to_numpy()[m], color=OI["green"], lw=1.8, ls=":", marker="D", ms=3.6, label=r"$E_\parallel$ Laplace")
     ax3.set_xlim(0.5, 18.5)
     ax3.set_ylim(1e-18, 1e-2)
     ax3.set_xlabel(r"Radial wavenumber $k_r$")
     ax3.set_ylabel(r"Directional Fourier energy")
-    ax3.set_title(r"(c) Cross- vs. Along-Corridor Spectral Decay ($64\times 64$)")
-    ax3.legend(loc="lower left", frameon=True, ncol=2, fontsize=8.6)
-    ortho_callout(
+    ax3.set_title(r"(c) Cross- vs. Along-Corridor Spectrum ($64^2$)", pad=42)
+    ax3.legend(loc="lower center", bbox_to_anchor=(0.5, 1.02), frameon=True, ncol=2, fontsize=8.6)
+    add_clean_lateral_callout(
         ax3,
-        r"$E_\perp / E_\parallel = 1.89\to 1.78$",
         xy=(6.0, float(df_spec.loc[df_spec["k_radial"] == 6, "energy_perp_variable_laplace"].iloc[0])),
-        xytext=(12.2, 5e-5),
+        xytext=(10.2, 2e-4),
+        text=r"$E_\perp / E_\parallel = 1.89\to 1.78$",
         color=OI["black"],
-        mode="hv",
-        fontsize=8.8,
+        side="right",
+        shrinkB=5.5,
+        fontsize=8.6,
         bold=False,
     )
 
@@ -82,25 +83,26 @@ def main() -> None:
     style_axes(ax4)
     ng = df_int["n_grid"].to_numpy()
     ax4.plot(ng, df_int["rel_pct_local_minus_gauss"], color=OI["blue"], lw=2.1, marker="o", ms=5.5,
-             label=r"$\mathcal{I}_{\mathcal{B}}(\mathrm{loc},G)$ (%)")
+             label=r"$\mathcal{I}_{\mathcal{B}}(\mathrm{loc},G)$")
     ax4.plot(ng, df_int["rel_pct_gauss_minus_laplace"], color=OI["green"], lw=2.1, ls="--", marker="^", ms=5.5,
-             label=r"$\mathcal{I}_{\mathcal{B}}(G,L)$ (%)")
+             label=r"$\mathcal{I}_{\mathcal{B}}(G,L)$")
     ax4.plot(ng, df_int["rel_pct_local_minus_laplace"], color=OI["vermilion"], lw=2.2, ls="-.", marker="s", ms=5.2,
-             label=r"Total $\mathcal{I}_{\mathcal{B}}(\mathrm{loc},L)$ (%)")
+             label=r"Total $\mathcal{I}_{\mathcal{B}}(\mathrm{loc},L)$")
     ax4.set_xticks(ng)
     ax4.set_xticklabels([rf"${n}\times {n}$" for n in ng])
     ax4.set_ylim(0.05, 0.85)
     ax4.set_xlabel(r"2D torus resolution $n \times n$")
     ax4.set_ylabel(r"Relative step interaction (%)")
-    ax4.set_title(r"(d) Anisotropic DiD Grid Convergence ($32^2$ to $96^2$)")
-    ax4.legend(loc="center right", bbox_to_anchor=(0.98, 0.36), frameon=True, fontsize=8.8)
-    ortho_callout(
+    ax4.set_title(r"(d) Anisotropic Grid Convergence ($32^2$ to $96^2$)", pad=42)
+    ax4.legend(loc="lower center", bbox_to_anchor=(0.5, 1.02), ncol=2, frameon=True, columnspacing=0.9, fontsize=8.6)
+    add_clean_lateral_callout(
         ax4,
-        r"$+0.644\%\ (64^2)\to +0.649\%\ (96^2)$" + "\n" + r"$\leq 0.044\%$ spectral error vs. $96^2$",
         xy=(64.0, float(df_int.loc[df_int["n_grid"] == 64, "rel_pct_local_minus_laplace"].iloc[0])),
-        xytext=(60.0, 0.76),
+        xytext=(58.0, 0.34),
+        text=r"$+0.644\%\ (64^2)\to +0.649\%\ (96^2)$" + "\n" + r"$\leq 0.044\%$ spectral error",
         color=OI["vermilion"],
-        mode="hv",
+        side="right",
+        shrinkB=5.5,
         fontsize=8.6,
         bold=False,
     )
@@ -114,7 +116,7 @@ def main() -> None:
             RESULTS / "2d_anisotropic_interactions.csv",
         ],
         preset="springer_snjnl",
-        notes="2D anisotropic urban-suburban torus snapshots, directional spectra, and 32x32..96x96 grid convergence.",
+        notes="2D anisotropic urban-suburban torus snapshots, directional spectra, and 32x32..96x96 grid convergence with external top legends.",
     )
 
 

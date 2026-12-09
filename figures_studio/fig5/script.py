@@ -24,9 +24,9 @@ def main() -> None:
     vmax = float(max(f_loc.max(), f_g.max(), f_l.max()))
     vmin = float(min(f_loc.min(), f_g.min(), f_l.min()))
 
-    fig = plt.figure(figsize=(11.2, 3.60))
-    gs = fig.add_gridspec(1, 6, width_ratios=[1.0, 1.0, 1.0, 0.06, 0.25, 1.45], wspace=0.28,
-                          left=0.06, right=0.98, bottom=0.17, top=0.88)
+    fig = plt.figure(figsize=(11.4, 3.85))
+    gs = fig.add_gridspec(1, 6, width_ratios=[1.0, 1.0, 1.0, 0.06, 0.25, 1.50], wspace=0.28,
+                          left=0.06, right=0.98, bottom=0.16, top=0.79)
 
     titles = [r"(a) 2D Variable Local", r"(b) 2D Variable Gaussian", r"(c) 2D Variable Laplace"]
     for j, (arr, tlt) in enumerate(zip([f_loc, f_g, f_l], titles)):
@@ -40,7 +40,7 @@ def main() -> None:
             ax.set_yticklabels([])
         ax.set_xticks([0.0, 0.5, 1.0])
         ax.set_yticks([0.0, 0.5, 1.0])
-        ax.set_title(tlt)
+        ax.set_title(tlt, pad=10)
 
     cax = fig.add_subplot(gs[0, 3])
     cb = fig.colorbar(im, cax=cax)
@@ -51,21 +51,29 @@ def main() -> None:
     kr = df_spec["k_radial"].to_numpy()
     m = kr <= 22
     ax4.semilogy(kr[m], df_spec["energy_var_local"].to_numpy()[m], color=OI["blue"], lw=2.0, ls="-.", marker="^", ms=4.5, label="Local")
-    ax4.semilogy(kr[m], df_spec["energy_var_gauss"].to_numpy()[m], color=OI["green"], lw=2.0, marker="o", ms=4.2, label="2D Gaussian")
-    ax4.semilogy(kr[m], df_spec["energy_var_laplace"].to_numpy()[m], color=OI["vermilion"], lw=2.0, ls="--", marker="s", ms=4.0, label="2D Laplace")
+    ax4.semilogy(kr[m], df_spec["energy_var_gauss"].to_numpy()[m], color=OI["green"], lw=2.0, marker="o", ms=4.2, label="2D Gauss.")
+    ax4.semilogy(kr[m], df_spec["energy_var_laplace"].to_numpy()[m], color=OI["vermilion"], lw=2.0, ls="--", marker="s", ms=4.0, label="2D Lap.")
     ax4.set_xlim(0, 22.5)
     ax4.set_ylim(1e-23, 1e-2)
     ax4.set_xlabel(r"Radial wavenumber $k_r$")
     ax4.set_ylabel(r"Mean Fourier energy $E(k_r,12)$")
-    ax4.set_title(r"(d) 2D Radial Spectral Energy")
-    ax4.legend(loc="upper right", frameon=True)
+    ax4.set_title(r"(d) 2D Radial Spectral Energy", pad=28)
+    ax4.legend(
+        loc="lower center",
+        bbox_to_anchor=(0.5, 1.02),
+        ncol=3,
+        frameon=True,
+        columnspacing=0.8,
+        handlelength=1.6,
+        fontsize=8.8,
+    )
 
     export_figure(
         fig, HERE, "fig5",
         overleaf_pdf=PAPER_DIR / "overleaf_package" / "fig5.pdf",
         source_csvs=[HERE / "plot_data.csv", RESULTS / "2d_snapshots_n64.npz"],
         preset="springer_snjnl",
-        notes="2D variable-order infected density snapshots and radial Fourier spectral decay.",
+        notes="2D variable-order infected density snapshots and radial Fourier spectral decay with external top legend.",
     )
 
 

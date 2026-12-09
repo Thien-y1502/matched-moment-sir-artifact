@@ -2,20 +2,20 @@
   "stem": "fig5",
   "preset": "springer_snjnl",
   "style_version": "V2_LaTeX_Serif_Ortho",
-  "generated_utc": "2026-12-08T17:58:58.832818+00:00",
+  "generated_utc": "2026-12-09T03:04:09.047272+00:00",
   "dpi_png": 600,
   "outputs": {
     "pdf": {
       "file": "fig5.pdf",
-      "sha256": "b5f5156819c206b34dcd4d8f4a5aa7c53a48e67658e35def0ab36715d7279bdb"
+      "sha256": "afe68ee7733f14545a014d67da64e80fc4a66c60cba29872291c8b37ce210f35"
     },
     "svg": {
       "file": "fig5.svg",
-      "sha256": "7261ea6752e36c9d780a0935e1d6962e9021644d30706ad10d0dd559758f8c21"
+      "sha256": "4aeccf7cd049a3b6bb52632d1b5b483c1a60dd93676f5b1f9ad4e4b83b234f72"
     },
     "png": {
       "file": "fig5.png",
-      "sha256": "a439d129fd12e6821156227e21382f5ca7a2522177ca972d9d819d7116193ef6"
+      "sha256": "8804d02afff7eabe19f43893aa4e9249175d7439a5fd760f9d9871f20d98b411"
     }
   },
   "source_csvs": [
@@ -28,5 +28,5 @@
       "sha256": "522654135dd5b317fa6972f81d5124bab9ada3b0c8bb8830932c7d94ca81b47b"
     }
   ],
-  "notes": "2D variable-order infected density snapshots and radial Fourier spectral decay."
+  "notes": "2D variable-order infected density snapshots and radial Fourier spectral decay with external top legend."
 }

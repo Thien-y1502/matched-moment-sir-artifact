@@ -1,4 +1,4 @@
-# Matched-Moment Nonlocal Spatial Coupling and Variable-Order Caputo Memory in Heterogeneous SIR Models
+# Matched-Moment Nonlocal Spatial Coupling and Variable-Order Caputo Memory in Heterogeneous SIR Models: Reproducibility Code, Benchmark Data, and Vector Figures (v1.0.0)
 
 **Public Reproducibility Code, Benchmark Data, and Publication Figure Artifact (`v1.0.0`)**
 
