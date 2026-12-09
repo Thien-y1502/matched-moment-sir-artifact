@@ -1,8 +1,8 @@
-# Matched-Moment Nonlocal Spatial Coupling and Variable-Order Caputo Memory in Heterogeneous SIR Models: Reproducibility Code, Benchmark Data, and Vector Figures (v1.0.0)
+# Matched-Moment Spectral-Memory Coupling in a Variable-Order Local-Gaussian-Laplace SIR System Across One- and Two-Dimensional Tori
 
 **Public Reproducibility Code, Benchmark Data, and Publication Figure Artifact (`v1.0.0`)**
 
-Reproducibility artifact for matched-second-moment Local/Gaussian/Laplace spatial SIR dynamics under constant and variable-order Caputo memory across 1D and 2D (isotropic and anisotropic urban-suburban) tori.
+Reproducibility artifact for matched-second-moment Local/Gaussian/Laplace spatial SIR dynamics under constant and variable-order Caputo memory across 1D and 2D tori.
 
 ## Repository Structure
 

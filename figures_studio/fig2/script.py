@@ -4,6 +4,7 @@ import math
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
+from matplotlib.gridspec import GridSpec
 
 HERE = Path(__file__).resolve().parent
 PAPER_DIR = HERE.parents[1]
@@ -15,6 +16,7 @@ from q1_figure_kit import (  # noqa: E402
     add_clean_lateral_callout,
     apply_style,
     export_figure,
+    format_sci_tex,
     place_top_legend,
     style_axes,
 )
@@ -49,7 +51,7 @@ def kernel_weights_1d(nx: int, sigma: float, kind: str, radius_mult: float = 8.0
 
 
 def main() -> None:
-    apply_style("springer_snjnl", base_font=9.8, title_font=10.2, tick_font=9.2, legend_font=9.0)
+    apply_style("springer_snjnl", base_font=9.6, title_font=10.1, tick_font=9.0, legend_font=8.6)
     df = pd.read_csv(HERE / "plot_data.csv")
     d_S = 2.0
     nx = 128
@@ -58,67 +60,56 @@ def main() -> None:
     dist_l, w_l, m2_l, m4_l = kernel_weights_1d(nx, sigma, "laplace")
     m4_loc = m2_g * (1.0 / nx) ** 2
 
-    fig, axes = plt.subplots(1, 3, figsize=(12.2, 4.15))
-    fig.subplots_adjust(wspace=0.30, bottom=0.17, top=0.77, left=0.06, right=0.985)
+    fig = plt.figure(figsize=(6.75, 6.10))
+    gs = GridSpec(2, 2, figure=fig, hspace=0.42, wspace=0.32)
+    ax = fig.add_subplot(gs[0, 0])
+    ax2 = fig.add_subplot(gs[0, 1])
+    ax3 = fig.add_subplot(gs[1, :])
+    fig.subplots_adjust(left=0.12, right=0.97, top=0.84, bottom=0.09)
 
     # Panel (a): Matched-m2 spatial kernel weights
-    ax = axes[0]
     style_axes(ax)
     mask = np.abs(dist_g) <= 0.305
-    h_loc = ax.axvline(
-        0.0,
-        color=OI["blue"],
-        ls="-.",
-        lw=1.9,
-        label=rf"Local stencil ($m_4^{{\mathrm{{loc}}}}={m4_loc:.2e}$)",
+    ax.axvline(0.0, color=OI["blue"], ls="-.", lw=1.8)
+    h_loc, = ax.plot(
+        [0.0], [0.0],
+        color=OI["blue"], ls="-.", lw=1.9, marker="^", ms=4.5,
+        label=rf"Local stencil ($m_4^{{\mathrm{{loc}}}}=${format_sci_tex(m4_loc, 2)})",
     )
     h_g, = ax.plot(
-        dist_g[mask],
-        w_g[mask],
-        color=OI["green"],
-        lw=2.1,
-        marker="o",
-        ms=3.6,
-        markevery=5,
-        label=rf"Gaussian ($\sigma=0.08$, $m_4={m4_g:.2e}$)",
+        dist_g[mask], w_g[mask],
+        color=OI["green"], lw=2.0, marker="o", ms=3.6, markevery=5,
+        label=rf"Gaussian ($\sigma=0.08$, $m_4=${format_sci_tex(m4_g, 2)})",
     )
     h_l, = ax.plot(
-        dist_l[mask],
-        w_l[mask],
-        color=OI["vermilion"],
-        lw=2.1,
-        ls="--",
-        marker="s",
-        ms=3.4,
-        markevery=5,
-        label=rf"Laplace ($b_N=0.0568$, $m_4={m4_l:.2e}$)",
+        dist_l[mask], w_l[mask],
+        color=OI["vermilion"], lw=2.0, ls="--", marker="s", ms=3.4, markevery=5,
+        label=rf"Laplace ($b_N=0.0568$, $m_4=${format_sci_tex(m4_l, 2)})",
     )
     ax.set_xlim(-0.31, 0.31)
     ax.set_ylim(-0.002, 0.084)
-    ax.set_xlabel(r"Spatial displacement $rh$")
-    ax.set_ylabel(r"Normalized discrete kernel weight $w_r^K$")
-    ax.set_title(r"(a) Matched-$m_2$ Weights ($N=128$)")
+    ax.set_xlabel(r"Displacement $rh$")
+    ax.set_ylabel(r"Kernel weight $w_r^K$")
+    ax.set_title(r"(a) Matched-$m_2$ Weights ($N=128$)", pad=6)
 
     # Panel (b): Full discrete Fourier symbols (q <= 24)
-    ax2 = axes[1]
     style_axes(ax2)
     q = df["mode_q"].to_numpy()
     lam_loc = d_S * df["lambda_local"].to_numpy()
     lam_g = d_S * df["lambda_gaussian"].to_numpy()
     lam_l = d_S * df["lambda_laplace"].to_numpy()
     m25 = q <= 24
-    ax2.plot(q[m25], lam_loc[m25], color=OI["blue"], lw=2.0, ls="-.", marker="^", ms=4.4)
-    ax2.plot(q[m25], lam_g[m25], color=OI["green"], lw=2.0, marker="o", ms=4.0)
-    ax2.plot(q[m25], lam_l[m25], color=OI["vermilion"], lw=2.0, ls="--", marker="s", ms=3.8)
+    ax2.plot(q[m25], lam_loc[m25], color=OI["blue"], lw=1.9, ls="-.", marker="^", ms=4.2)
+    ax2.plot(q[m25], lam_g[m25], color=OI["green"], lw=1.9, marker="o", ms=3.8)
+    ax2.plot(q[m25], lam_l[m25], color=OI["vermilion"], lw=1.9, ls="--", marker="s", ms=3.6)
     ax2.axvline(6, color=OI["black"], ls=":", lw=1.0, alpha=0.7)
     ax2.set_xlim(-0.5, 25.0)
     ax2.set_ylim(-20.2, 1.3)
-    ax2.set_xlabel(r"Fourier wavenumber index $q$")
-    ax2.set_ylabel(r"Operator symbol $d_S\lambda_{\mathrm{op}}(q)$")
-    ax2.set_title(r"(b) Discrete Symbols ($q \leq 24$)")
+    ax2.set_xlabel(r"Fourier mode $q$")
+    ax2.set_ylabel(r"Symbol $d_S\lambda_{\mathrm{op}}(q)$")
+    ax2.set_title(r"(b) Discrete Symbols ($q \leq 24$)", pad=6)
 
-    # Panel (c): Dedicated low-to-mid zoom panel (replaces inset_axes)
-    ax3 = axes[2]
+    # Panel (c): Dedicated low-to-mid zoom panel
     style_axes(ax3)
     m8 = q <= 8
     ax3.plot(q[m8], lam_loc[m8], color=OI["blue"], lw=2.0, ls="-.", marker="^", ms=4.6)
@@ -129,18 +120,21 @@ def main() -> None:
     ax3.set_ylim(-16.5, 0.8)
     ax3.set_xlabel(r"Fourier wavenumber index $q$")
     ax3.set_ylabel(r"Operator symbol $d_S\lambda_{\mathrm{op}}(q)$")
-    ax3.set_title(r"(c) Low-to-Mid Zoom ($q \leq 8$)")
+    ax3.set_title(r"(c) Low-to-Mid Zoom ($q \leq 8$)", pad=6)
 
     gap6 = d_S * float(df.loc[df["mode_q"] == 6, "gap_gauss_minus_laplace"].iloc[0])
     y_g6 = float(lam_g[df["mode_q"] == 6][0])
+    # Place callout strictly to the RIGHT of q=6 curve (x=6.6..7.8, y=-10.2) so arrow never touches blue curve!
     add_clean_lateral_callout(
         ax3,
         xy=(6.0, y_g6),
-        xytext=(3.9, -11.4),
+        xytext=(6.65, -10.5),
         text=rf"$\Delta\lambda(6)={abs(gap6):.3f}$",
         color=OI["black"],
-        side="left",
-        shrinkB=5.5,
+        side="right",
+        ha="center",
+        va="center",
+        shrinkB=6.0,
         fontsize=8.8,
         bold=False,
     )
@@ -149,10 +143,10 @@ def main() -> None:
         fig,
         handles=[h_loc, h_g, h_l],
         labels=[h_loc.get_label(), h_g.get_label(), h_l.get_label()],
-        ncol=3,
-        y=0.98,
-        fontsize=9.0,
-        top_margin=0.77,
+        ncol=1,
+        y=0.90,
+        fontsize=8.6,
+        top_margin=0.83,
     )
 
     export_figure(
