@@ -15,16 +15,21 @@ from q1_figure_kit import OI, add_clean_lateral_callout, apply_style, export_fig
 
 
 def main() -> None:
-    apply_style("springer_snjnl", base_font=9.5, title_font=10.0, tick_font=8.9, legend_font=8.5)
+    apply_style("springer_snjnl", base_font=11.5, title_font=11.8, tick_font=10.8, legend_font=10.2)
+    for p in (RESULTS / "2d_anisotropic_snapshots_n64.npz", RESULTS / "2d_anisotropic_radial_spectrum_n64.csv", RESULTS / "2d_anisotropic_interactions.csv"):
+        if not p.exists():
+            raise FileNotFoundError(f"Missing required result file: {p}")
     npz = np.load(RESULTS / "2d_anisotropic_snapshots_n64.npz")
     df_spec = pd.read_csv(RESULTS / "2d_anisotropic_radial_spectrum_n64.csv")
     df_int = pd.read_csv(RESULTS / "2d_anisotropic_interactions.csv").sort_values("n_grid")
+    if df_spec.empty or df_int.empty:
+        raise ValueError("Empty input CSV for 10_C003_C005 fig8")
 
     beta = npz["beta_field"]
     inf_lap = npz["I_final_variable_laplace"]
 
-    fig = plt.figure(figsize=(6.75, 6.75))
-    gs = fig.add_gridspec(2, 2, wspace=0.44, hspace=0.68, left=0.11, right=0.95, bottom=0.08, top=0.88)
+    fig = plt.figure(figsize=(6.15, 6.95))
+    gs = fig.add_gridspec(2, 2, wspace=0.58, hspace=0.82, left=0.13, right=0.93, bottom=0.08, top=0.86)
 
     # (a) Anisotropic urban corridor + 3 suburban districts beta(x,y)
     ax1 = fig.add_subplot(gs[0, 0])
@@ -37,7 +42,7 @@ def main() -> None:
     ax1.set_ylabel(r"$y$")
     cb1 = fig.colorbar(im1, ax=ax1, fraction=0.052, pad=0.03)
     cb1.set_label(r"Rate $\beta(x,y)$")
-    place_panel_top_legend(ax1, ncol=2, fontsize=8.5, pad=6.0, title_above=True)
+    place_panel_top_legend(ax1, ncol=2, fontsize=10.0, pad=6.0, title_above=True, columnspacing=0.45, handletextpad=0.25)
 
     # (b) Variable-order Laplace infected density I(x,y,12)
     ax2 = fig.add_subplot(gs[0, 1])
@@ -50,11 +55,11 @@ def main() -> None:
     cb2 = fig.colorbar(im2, ax=ax2, fraction=0.052, pad=0.03)
     cb2.set_label(r"Density $I(x,y,12)$")
     h_peak = [Line2D([0], [0], marker="+", color="#334155", markeredgewidth=1.8, markersize=7, lw=0, label=r"Corridor peak $(0.62,0.58)$")]
-    place_panel_top_legend(ax2, handles=h_peak, labels=[h_peak[0].get_label()], ncol=1, fontsize=8.5, pad=6.0, title_above=True)
+    place_panel_top_legend(ax2, handles=h_peak, labels=[h_peak[0].get_label()], ncol=1, fontsize=10.0, pad=6.0, title_above=True)
 
     # Equalize row-1 title pads
-    ax1.set_title(r"(a) Anisotropic $\beta(x,y)$", loc="left", pad=28)
-    ax2.set_title(r"(b) Laplace $I(x,y,12)$ ($64^2$)", loc="left", pad=28)
+    ax1.set_title(r"(a) Anisotropic $\beta(x,y)$", loc="left", pad=34)
+    ax2.set_title(r"(b) Laplace $I(x,y,12)$ ($64^2$)", loc="left", pad=34)
 
     # (c) Anisotropic directional spectral energy E_perp vs E_par
     ax3 = fig.add_subplot(gs[1, 0])
@@ -79,10 +84,10 @@ def main() -> None:
         ha="center",
         va="center",
         shrinkB=6.0,
-        fontsize=8.5,
+        fontsize=10.0,
         bold=False,
     )
-    place_panel_top_legend(ax3, ncol=2, fontsize=8.5, pad=6.0, title_above=True)
+    place_panel_top_legend(ax3, ncol=2, fontsize=9.8, pad=6.0, title_above=True, columnspacing=0.75, handlelength=1.2)
 
     # (d) Resolution stability across 32x32 .. 96x96
     ax4 = fig.add_subplot(gs[1, 1])
@@ -93,31 +98,33 @@ def main() -> None:
     ax4.plot(ng, df_int["rel_pct_gauss_minus_laplace"], color=OI["green"], lw=2.1, ls="--", marker="^", ms=5.5,
              label=r"$\mathcal{I}_{\mathcal{B}}(G,L)$")
     ax4.plot(ng, df_int["rel_pct_local_minus_laplace"], color=OI["vermilion"], lw=2.2, ls="-.", marker="s", ms=5.2,
-             label=r"Total $\mathcal{I}_{\mathcal{B}}(\mathrm{loc},L)$")
+             label=r"Tot. $\mathcal{I}_{\mathcal{B}}(\mathrm{loc},L)$")
     ax4.set_xticks(ng)
     ax4.set_xticklabels([rf"${n}^2$" for n in ng])
-    ax4.set_xlim(26, 102)
-    ax4.set_ylim(0.05, 0.92)
+    ax4.set_xlim(22, 118)
+    ax4.set_ylim(0.05, 1.14)
+    ax4.set_yticks([0.2, 0.4, 0.6, 0.8, 1.0])
     ax4.set_xlabel(r"2D torus resolution $n \times n$")
     ax4.set_ylabel(r"Relative interaction (%)")
-    # Place callout strictly ABOVE orange curve in open space (0.78) pointing down cleanly without touching blue curve!
+    # Place callout cleanly UP and RIGHT away from left black y-axis spine with crisp downward arrow shaft!
     add_clean_lateral_callout(
         ax4,
         xy=(64.0, float(df_int.loc[df_int["n_grid"] == 64, "rel_pct_local_minus_laplace"].iloc[0])),
-        xytext=(64.0, 0.80),
-        text=r"$+0.644\%\ (64^2)\to +0.649\%\ (96^2)$" + "\n" + r"$\leq 0.044\%$ spectral error",
+        xytext=(72.0, 0.96),
+        text=r"$+0.644\%\to{+}0.649\%$ ($64^2{\to}96^2$)" + "\n" + r"$\leq 0.044\%$ spectral error",
         color=OI["vermilion"],
         side="right",
         ha="center",
         va="center",
-        shrinkB=6.5,
-        fontsize=8.5,
+        shrinkB=7.5,
+        fontsize=9.0,
         bold=False,
+        bbox=dict(boxstyle="round,pad=0.30", facecolor="white", edgecolor=OI["vermilion"], lw=0.85, alpha=0.96),
     )
-    place_panel_top_legend(ax4, ncol=2, fontsize=8.5, pad=6.0, title_above=True)
+    place_panel_top_legend(ax4, ncol=2, fontsize=9.6, pad=6.0, title_above=True, columnspacing=1.10, handlelength=1.15, handletextpad=0.45)
 
-    ax3.set_title(r"(c) Corridor Spectrum ($64^2$)", loc="left", pad=38)
-    ax4.set_title(r"(d) Grid Convergence ($32^2$ to $96^2$)", loc="left", pad=38)
+    ax3.set_title(r"(c) Corridor Spectrum ($64^2$)", loc="left", pad=48)
+    ax4.set_title(r"(d) Grid Convergence ($32^2$ to $96^2$)", loc="left", pad=48)
 
     export_figure(
         fig, HERE, "fig8",

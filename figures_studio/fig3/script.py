@@ -14,15 +14,15 @@ from q1_figure_kit import OI, apply_style, export_figure, place_panel_top_legend
 
 
 def main() -> None:
-    apply_style("springer_snjnl", base_font=9.8, title_font=10.3, tick_font=9.0, legend_font=8.6)
+    apply_style("springer_snjnl", base_font=11.0, title_font=11.5, tick_font=10.3, legend_font=10.0)
     df = pd.read_csv(HERE / "plot_data.csv")
     t = df["time"].to_numpy()
 
-    fig = plt.figure(figsize=(6.75, 6.75))
-    gs = GridSpec(2, 1, figure=fig, hspace=0.78)
+    fig = plt.figure(figsize=(6.05, 6.45))
+    gs = GridSpec(2, 1, figure=fig, hspace=0.88)
     ax = fig.add_subplot(gs[0, 0])
     ax2 = fig.add_subplot(gs[1, 0])
-    fig.subplots_adjust(left=0.12, right=0.88, top=0.87, bottom=0.09)
+    fig.subplots_adjust(left=0.14, right=0.86, top=0.86, bottom=0.09)
 
     style_axes(ax)
     ax.plot(t, df["mean_I_const_local"], color=OI["blue"], lw=2.0, label="Const. Local")
@@ -35,8 +35,8 @@ def main() -> None:
     ax.set_xlabel(r"Dimensionless time $t$")
     ax.set_ylabel(r"Mean infected $\bar{I}(t)$")
     style_axes(ax)
-    place_panel_top_legend(ax, ncol=3, fontsize=8.5, pad=6.0, title_above=True)
-    ax.set_title(r"(a) Reconciled 1D 3-Operator Trajectories ($N=128$)", loc="left", pad=48)
+    place_panel_top_legend(ax, ncol=3, fontsize=9.8, pad=6.0, title_above=True, columnspacing=0.85, handlelength=1.4)
+    ax.set_title(r"(a) Reconciled 1D 3-Operator Trajectories ($N=128$)", loc="left", pad=54)
 
     style_axes(ax2)
     dlg = df["did_local_minus_gauss"].to_numpy()
@@ -62,8 +62,8 @@ def main() -> None:
 
     lines = [l1, l2, l3, l4]
     place_panel_top_legend(ax2, handles=lines, labels=[ln.get_label() for ln in lines],
-                           ncol=2, fontsize=8.5, pad=6.0, title_above=True)
-    ax2.set_title(r"(b) Sign-Reversing Instantaneous & Cumulative DiD", loc="left", pad=48)
+                           ncol=2, fontsize=9.6, pad=6.0, title_above=True, columnspacing=0.75, handlelength=1.4)
+    ax2.set_title(r"(b) Sign-Reversing Instantaneous & Cumulative DiD", loc="left", pad=54)
 
     export_figure(
         fig, HERE, "fig3",

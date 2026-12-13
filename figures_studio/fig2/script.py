@@ -51,8 +51,14 @@ def kernel_weights_1d(nx: int, sigma: float, kind: str, radius_mult: float = 8.0
 
 
 def main() -> None:
-    apply_style("springer_snjnl", base_font=9.6, title_font=10.1, tick_font=9.0, legend_font=8.6)
-    df = pd.read_csv(HERE / "plot_data.csv")
+    apply_style("springer_snjnl", base_font=11.0, title_font=11.4, tick_font=10.3, legend_font=10.0)
+    csv_path = HERE / "plot_data.csv"
+    if not csv_path.exists():
+        raise FileNotFoundError(f"Missing required CSV: {csv_path}")
+    df = pd.read_csv(csv_path)
+    for col in ["mode_q", "lambda_local", "lambda_gaussian", "lambda_laplace", "gap_gauss_minus_laplace"]:
+        if col not in df.columns or df[col].isna().any():
+            raise ValueError(f"Invalid column '{col}' in {csv_path}")
     d_S = 2.0
     nx = 128
     sigma = 0.08
@@ -60,12 +66,12 @@ def main() -> None:
     dist_l, w_l, m2_l, m4_l = kernel_weights_1d(nx, sigma, "laplace")
     m4_loc = m2_g * (1.0 / nx) ** 2
 
-    fig = plt.figure(figsize=(6.75, 6.10))
-    gs = GridSpec(2, 2, figure=fig, hspace=0.42, wspace=0.32)
+    fig = plt.figure(figsize=(6.05, 5.95))
+    gs = GridSpec(2, 2, figure=fig, hspace=0.48, wspace=0.38)
     ax = fig.add_subplot(gs[0, 0])
     ax2 = fig.add_subplot(gs[0, 1])
     ax3 = fig.add_subplot(gs[1, :])
-    fig.subplots_adjust(left=0.12, right=0.97, top=0.84, bottom=0.09)
+    fig.subplots_adjust(left=0.13, right=0.97, top=0.81, bottom=0.10)
 
     # Panel (a): Matched-m2 spatial kernel weights
     style_axes(ax)
@@ -124,18 +130,18 @@ def main() -> None:
 
     gap6 = d_S * float(df.loc[df["mode_q"] == 6, "gap_gauss_minus_laplace"].iloc[0])
     y_g6 = float(lam_g[df["mode_q"] == 6][0])
-    # Place callout strictly to the RIGHT of q=6 curve (x=6.6..7.8, y=-10.2) so arrow never touches blue curve!
+    # Place callout strictly to the RIGHT of q=6 dotted reference line (left edge >= 6.40) so q=6 line is 100% uninterrupted!
     add_clean_lateral_callout(
         ax3,
         xy=(6.0, y_g6),
-        xytext=(6.65, -10.5),
+        xytext=(7.22, -10.5),
         text=rf"$\Delta\lambda(6)={abs(gap6):.3f}$",
         color=OI["black"],
         side="right",
         ha="center",
         va="center",
-        shrinkB=6.0,
-        fontsize=8.8,
+        shrinkB=7.0,
+        fontsize=10.0,
         bold=False,
     )
 
@@ -144,9 +150,9 @@ def main() -> None:
         handles=[h_loc, h_g, h_l],
         labels=[h_loc.get_label(), h_g.get_label(), h_l.get_label()],
         ncol=1,
-        y=0.90,
-        fontsize=8.6,
-        top_margin=0.83,
+        y=0.88,
+        fontsize=10.0,
+        top_margin=0.80,
     )
 
     export_figure(
