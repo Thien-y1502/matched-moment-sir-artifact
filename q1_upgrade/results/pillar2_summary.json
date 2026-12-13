@@ -1,0 +1,27 @@
+{
+  "temporal_dt_grid": [
+    0.2,
+    0.1,
+    0.05,
+    0.025
+  ],
+  "temporal_dt_ref": 0.00625,
+  "max_mass_error_temporal": 2.731148640577885e-14,
+  "max_mass_error_spatial": 2.4424906541753444e-15,
+  "max_mass_error_long_horizon_T60": 3.8191672047105385e-14,
+  "min_state_overall": 0.0,
+  "max_transport_defect": 4.440892098500626e-16,
+  "temporal_eoc_range_dt005_to_0025": {
+    "constant_local": 1.2434,
+    "constant_gaussian": 1.2435,
+    "constant_laplace": 1.243,
+    "variable_local": 1.2317,
+    "variable_gaussian": 1.231,
+    "variable_laplace": 1.2304
+  },
+  "spatial_eoc_range_n128_to_256": {
+    "local": 2.3227,
+    "gaussian": 2.3228,
+    "laplace": 2.19
+  }
+}
