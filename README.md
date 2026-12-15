@@ -18,6 +18,17 @@ Reproducibility artifact for matched-second-moment Local, Gaussian, and Laplace 
 - `figures_studio/` -- Original v1 figure scripts.
 - `requirements.txt`, `SHA256SUMS.txt`, `CITATION.cff`, `.zenodo.json` -- Dependencies, integrity records, and citation metadata.
 
+## Quick CPU Start (scikit-learn / NumPy / SciPy — No PyTorch Required)
+
+Run the fast (< 5 s) CPU-only verification, leak-free `scikit-learn` autoregressive challenger comparison on archived Italian Wave-2 trajectories, and summary plot generator using only `numpy`, `scipy`, `scikit-learn`, and `matplotlib`:
+
+```bash
+pip install -r requirements_cpu.txt
+python run_sklearn_repro.py
+```
+
+Generated plots are written to `outputs_cpu/sir_memory_mobility_sklearn_repro.{pdf,png}`.
+
 ## Reproducing the Upgraded Q1 Validation & Figures
 
 ```bash
