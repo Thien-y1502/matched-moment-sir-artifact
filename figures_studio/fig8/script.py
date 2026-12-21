@@ -83,7 +83,7 @@ def main() -> None:
         side="right",
         ha="center",
         va="center",
-        shrinkB=6.0,
+        shrinkB=2.8,
         fontsize=10.0,
         bold=False,
     )
@@ -116,7 +116,7 @@ def main() -> None:
         side="right",
         ha="center",
         va="center",
-        shrinkB=7.5,
+        shrinkB=2.8,
         fontsize=9.0,
         bold=False,
         bbox=dict(boxstyle="round,pad=0.30", facecolor="white", edgecolor=OI["vermilion"], lw=0.85, alpha=0.96),

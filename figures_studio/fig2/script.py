@@ -140,7 +140,7 @@ def main() -> None:
         side="right",
         ha="center",
         va="center",
-        shrinkB=7.0,
+        shrinkB=2.8,
         fontsize=10.0,
         bold=False,
     )
